@@ -3,6 +3,8 @@ import {stats} from "../data/dashboardData.js"
 import { Search, BellDot, SearchCheck} from "lucide-react"
 import EnrollementCharts from "../components/EnrollementCharts.jsx"
 import RevenueChart from "../components/RevenueChart.jsx"
+import RecentActivities from "../components/RecentActivities.jsx"
+import TopCourses from "../components/TopCourses.jsx"
 
 
 
@@ -20,7 +22,7 @@ const Dashboard = () => {
     },[]);
 
   return (
-    <div className="ml-[220px] mt-3 mr-10">
+    <div>
         <div className="flex items-center justify-end gap-4 w-full">
             <div className="relative">
                 <Search
@@ -85,6 +87,10 @@ const Dashboard = () => {
       <div className="mt-8 grid grid-cols-1 xl:grid-cols-2 gap-5">
         <EnrollementCharts />
         <RevenueChart />
+      </div>
+      <div className="mt-8 grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
+        <RecentActivities />
+        <TopCourses />
       </div>
     </div>
   )
