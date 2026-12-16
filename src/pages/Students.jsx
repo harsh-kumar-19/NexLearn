@@ -2,6 +2,7 @@ import { CheckCircle, Clock, GraduationCap, Search, User, UsersRound, Download, 
 import { enrollments } from "../data/enrollments";
 import { students } from "../data/studentsData";
 import { courses } from "../data/coursesData";
+import { Link } from "react-router-dom";
 
 const student = students.find(
   (student) => student.id === 1
@@ -20,6 +21,7 @@ const studentCourses = studentEnrollments.map((item) => {
     progress: item.progress
   }
 })
+
 const activeStudents = students.filter(
   (student) => student.status === "Active"
 ).length;
@@ -152,6 +154,61 @@ const Students = () => {
 
         </div>
       
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mb-5">
+          {
+            students.map((student) => {
+              const studentEnrollments = enrollments.filter(
+                (item) => item.studentId === student.id
+                    ).length;
+              return (
+              <div key={student.id} className="bg-white border border-gray-200 rounded-xl p-5 shadow-sm hover:shadow-md transition">
+                <div className="flex justify-self-start gap-5">
+                  <div className="flex items-center gap-4">
+                  <img
+                  className="w-14 h-14 rounded-full object-cover"
+                  src={student.avatar} alt={student.name} />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-base font-semibold text-gray-800">{student.name}</h3>
+                  <p className="text-sm text-gray-500 mt-1">{student.email}</p>
+                  <span
+                    className={`inline-block mt-2 text-xs font-medium px-2.5 py-1 rounded-full ${
+                    student.status === "Active"
+                  ? "bg-green-100 text-green-700"
+                  : "bg-gray-100 text-yellow-600"
+                  }`}
+                >
+                  {student.status}
+                  </span>
+                </div>
+                </div>
+                <div className="border-t border-gray-300 my-4"></div>
+
+                <div className="flex flex-col gap-2">
+                  <p className="font-semibold text-xl">Enrolled Course : {studentEnrollments}</p>
+                <div className="flex justify-between items-center">
+                  <p> 
+                    <span className="font-medium text-gray-500 text-xs">Joined : </span>
+                    <span className="text-sm font-medium text-gray-800">{student.joinedDate}</span>
+                  </p>
+                  <button 
+                  className="w-[20vh] text-sm font-medium text-purple-800 bg-purple-50
+                   hover:bg-purple-100 py-2.5 rounded-lg transition cursor-pointer"
+                  >
+                    <Link to={`/students/${student.id}`}>
+                    View Profile 
+                    </Link>
+                  </button>
+                  
+                </div>
+                </div>
+                
+              </div>
+
+              )
+            })
+          }
+      </div>
     </div>
   )
 }
